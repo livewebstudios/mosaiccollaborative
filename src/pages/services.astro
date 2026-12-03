@@ -1,7 +1,7 @@
 ---
 import { Image, Picture } from "astro:assets";
 import Base from "../layouts/Base.astro";
-import { gen, slugify } from "../lib/gen";
+import { gen, genMaybe, slugify } from "../lib/gen";
 import CtaBand from "../components/CtaBand.astro";
 import RowCard from "../components/RowCard.astro";
 import TwoWays from "../components/TwoWays.astro";
@@ -14,7 +14,7 @@ import { journeys } from "../data/journeys";
 import { site } from "../data/site";
 
 // Round 1 revisions (Sep 2026): Services now carries both offering types. Custom Offerings
-// are the four journeys (their pages keep the /how-we-work/ URLs). Core Services are the
+// are the five journeys (their pages keep the /how-we-work/ URLs). Core Services are the
 // packaged, a la carte services. How We Work was dropped from the nav and redirects here.
 // Family header photos (round 3, Nov 1 revision) are off for now (Jon, Nov 1: "this is
 // temporary, I might take that back"). Set to true to bring them back as they were.
@@ -36,6 +36,7 @@ const accentHex: Record<string, string> = {
   burgundy: "#8B1A3A",
   gold: "#D4942A",
   moss: "#4E7254",
+  plum: "#6B3E75", // Dec 3, pending Roz. Keep in sync with --color-plum.
 };
 
 const shortLabel: Record<string, string> = {
@@ -123,24 +124,31 @@ const schema = [
         <p class="eyebrow" data-reveal>{CUSTOM_EYEBROW}</p>
         <h2 id="custom-h" data-reveal>What's going on?</h2>
       </div>
-      <!-- TODO: confirm with Roz. The Activate and Reignite lines below are built from her
+      <!-- TODO: confirm with Roz. The Activate, Reignite and Adopt lines below are built from her
            pattern and need her sign-off (see solutionLinePending in src/data/journeys.ts). -->
       <ul class="journey-cards" data-reveal-stagger>
-        {journeys.map((j) => (
+        {journeys.map((j) => {
+          // genMaybe: the Adopt photo may not exist yet (Dec 3). With no file, the media span
+          // still renders (empty) because it carries the 10% accent tint on ::after, so the
+          // card keeps its tint, tile art and rule, and the build still passes.
+          const media = genMaybe(`journey-${j.slug}`);
+          return (
           <li class="piece" data-accent={j.accent} data-reveal>
             <a class="journey-card" href={`/how-we-work/${j.slug}/`}>
               <svg class="journey-rule" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true" focusable="false">
                 <line class="draw" x1="0" y1="2" x2="100" y2="2" pathLength="100" />
               </svg>
               <span class="journey-card-media" aria-hidden="true">
-                <Picture
-                  src={gen(`journey-${j.slug}`)}
-                  formats={["avif", "webp"]}
-                  alt=""
-                  widths={[420, 720]}
-                  sizes="(min-width: 1024px) 24vw, (min-width: 768px) 46vw, 92vw"
-                  loading="lazy"
-                />
+                {media && (
+                  <Picture
+                    src={media}
+                    formats={["avif", "webp"]}
+                    alt=""
+                    widths={[420, 720]}
+                    sizes="(min-width: 1024px) 32vw, (min-width: 768px) 46vw, 92vw"
+                    loading="lazy"
+                  />
+                )}
               </span>
               <span class="journey-card-art" aria-hidden="true">
                 <MosaicField cols={3} rows={3} cell={48} density={0.7} seed={j.number.charCodeAt(1) * 7} palette={[accentHex[j.accent]!]} />
@@ -150,7 +158,8 @@ const schema = [
               <span class="journey-arrow" aria-hidden="true"><Icon name="arrow" size={20} /></span>
             </a>
           </li>
-        ))}
+          );
+        })}
       </ul>
       <p class="band-cta" data-reveal>
         <a class="btn btn-primary" href="/contact/">
@@ -314,7 +323,7 @@ const schema = [
   #custom-offerings, #core-services { scroll-margin-top: 6rem; }
   .section-head { max-width: 60ch; margin-bottom: clamp(2rem, 4vw, 3rem); display: grid; gap: 0.75rem; }
 
-  /* Custom offerings: four journey cards, one line at 1024+, two by two at 768. */
+  /* Custom offerings: five journey cards. 3 + 2 at 1024 and up, 2 + 2 + 1 at 768, one column below. */
   .journey-cards {
     list-style: none;
     margin: 0;
@@ -322,8 +331,21 @@ const schema = [
     display: grid;
     gap: var(--grid-gap);
   }
-  @media (min-width: 768px) { .journey-cards { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1024px) { .journey-cards { grid-template-columns: repeat(4, 1fr); } }
+  @media (min-width: 768px) {
+    .journey-cards { grid-template-columns: repeat(4, 1fr); }
+    .journey-cards > li { grid-column: span 2; }
+    /* An odd card out sits centered. */
+    .journey-cards > li:nth-child(2n+1):last-child { grid-column: 2 / span 2; }
+  }
+  @media (min-width: 1024px) {
+    .journey-cards { grid-template-columns: repeat(6, 1fr); }
+    .journey-cards > li { grid-column: span 2; }
+    .journey-cards > li:nth-child(2n+1):last-child { grid-column: span 2; } /* undo the 768 rule */
+    /* Last row of two: center the pair. Last row of one: center it. */
+    .journey-cards > li:nth-child(3n+1):nth-last-child(2) { grid-column: 2 / span 2; }
+    .journey-cards > li:nth-child(3n+2):last-child { grid-column: 4 / span 2; }
+    .journey-cards > li:nth-child(3n+1):last-child { grid-column: 3 / span 2; }
+  }
   /* The li carries piece-lift, so the halo is not clipped by the card's overflow. */
   .journey-cards > li { display: flex; border-radius: var(--radius-tile); }
   /* Hover (Jon, Nov 1): the card grows a touch as it lifts, and its shadow deepens. */

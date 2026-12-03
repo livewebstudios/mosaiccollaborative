@@ -11,3 +11,6 @@ npm-debug.log*
 tools/
 CLAUDE.md
 src/content/insights/_template.md
+
+# Windows folder metadata
+desktop.ini

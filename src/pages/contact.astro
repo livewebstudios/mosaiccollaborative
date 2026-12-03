@@ -119,9 +119,9 @@ const schema = [
           )}
         </section>
 
-        <!-- The journey picked in the form, summed up beside it. Five panels share one grid
-             cell so the box keeps the tallest panel's height and nothing shifts. JS off:
-             the "Not sure yet" panel shows. -->
+        <!-- The journey picked in the form, summed up beside it. Six panels (five journeys plus
+             Not sure yet) share one grid cell so the box keeps the tallest panel's height and
+             nothing shifts. JS off: the "Not sure yet?" panel shows. -->
         <div class="journey-panels" aria-live="polite" data-reveal data-seat="still" data-journey-panels>
           {journeys.map((j) => (
             <div class="journey-panel" data-accent={j.accent} data-panel={j.slug}>
@@ -132,7 +132,7 @@ const schema = [
             </div>
           ))}
           <div class="journey-panel is-current" data-accent="navy" data-panel="unsure">
-            <p class="panel-label">Not sure yet</p>
+            <p class="panel-label">Not sure yet?</p>
             <p class="panel-promise">That's normal. We sort it out in the first conversation.</p>
           </div>
         </div>
@@ -217,7 +217,7 @@ const schema = [
               ))}
               <label class="choice" data-accent="navy">
                 <input type="radio" name="journey" value="unsure" checked />
-                <span class="choice-text">Not sure yet</span>
+                <span class="choice-text">Not sure yet?</span>
               </label>
             </fieldset>
 

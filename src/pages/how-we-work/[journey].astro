@@ -109,7 +109,7 @@ const schema = [
         <div class="solution-body">
           <p class="solution-text" data-reveal>{journey.framework}</p>
           <p class="deliverable-line" data-reveal>
-            <span class="deliverable-label">Deliverable:</span>
+            <span class="deliverable-label">Deliverable:</span>{" "}
             <span class="deliverable-value">{journey.deliverable}</span>
           </p>
         </div>
@@ -242,13 +242,11 @@ const schema = [
     letter-spacing: 0;
     color: var(--color-navy);
   }
-  /* Deliverable: one line, set as a label rather than another section heading. */
+  /* Deliverable: one line, set as a label rather than another section heading.
+     Inline flow, not flex (Dec 3): Adopt's longer value wrapped as a whole block under
+     the label and left "Deliverable:" alone on its line. Now the value runs on after the
+     label and wraps word by word. */
   .deliverable-line {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    column-gap: 0.6rem;
-    row-gap: 0.2rem;
     padding-left: 0.9rem;
     border-left: 3px solid var(--accent);
     font-size: var(--step-1);
@@ -256,6 +254,8 @@ const schema = [
   }
   /* Roz, Nov 4: matches Core Offerings on Services. Label at step-1, upright, no caps; value italic. */
   .deliverable-label {
+    margin-right: 0.3rem; /* with the real space after it, about the old flex column-gap */
+    white-space: nowrap;
     font-size: var(--step-1);
     font-weight: 600;
     font-style: normal;

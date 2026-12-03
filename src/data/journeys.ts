@@ -4,12 +4,12 @@
 // (they give away the methodology). Each journey page is now Problem, Solution framework, Deliverable.
 
 export type Journey = {
-  slug: "clarify" | "build" | "activate" | "reignite";
+  slug: "clarify" | "build" | "activate" | "reignite" | "adopt";
   // Not displayed anywhere (Roz, Nov 3: numbers imply ranking). Used for tile seeds only.
   number: string;
   name: string;
-  /** Round 3 (Roz): Clarify blue, Build burgundy, Activate mustard, Reignite green. */
-  accent: "navy" | "burgundy" | "gold" | "moss";
+  /** Round 3 (Roz): Clarify blue, Build burgundy, Activate mustard, Reignite green. Dec 3: Adopt plum (pending Roz). */
+  accent: "navy" | "burgundy" | "gold" | "moss" | "plum";
   promise: string;          // one-line tagline used on Home, Services and the journey hero
   ceoQuestion: string;      // from the orientation table
   solutions: string;        // orientation table: solutions (source of solutionLine)
@@ -137,5 +137,41 @@ export const journeys: Journey[] = [
     deliverable: "Renewed momentum.",
     metaTitle: "Reignite: Restore Trust & Engagement | Mosaic Collaborative",
     metaDescription: "When trust has eroded and high performers are leaving. We help restore trust, engagement and commitment so your people re-engage and thrive."
+  },
+  {
+    slug: "adopt",
+    number: "05",
+    name: "Adopt",
+    // TODO: confirm with Roz. Dec 3: Jon's pick, pending Roz. One token: --color-plum in global.css, plus accentHex on Services.
+    accent: "plum",
+    promise: "Reimagine what's possible with AI.",
+    ceoQuestion: "How does AI impact how we do what we do?",
+    // Not displayed anywhere. Kept so the shape matches the other journeys. Words from Roz's approach paragraph.
+    solutions: "Turn AI's potential into business value.",
+    // TODO: confirm with Roz. Her card copy has the CEO question only; the other four also carry
+    // "The solution is to..." If she sends that sentence, append it here and drop solutionLinePending.
+    solutionLine: "The CEO is asking, \"How does AI impact how we do what we do?\"",
+    solutionLinePending: true,
+    quote: "We see the potential of AI, and we need to reshape our strategies, roles, and ways of working to realize it.",
+    // TODO: confirm with Roz. DRAFT, trimmed from her approach paragraph. Shows on the Contact
+    // panel and in "Where else we might start" on the other journey pages.
+    homeBlurb: "Identify where AI can meaningfully impact the way you do business. Align leaders around a shared approach. Engage employees in shaping new ways of working.",
+    symptoms: [
+      "Our AI adoption is all over the map.",
+      "AI is freeing up employee time, but we haven't figured out how to redirect that capacity.",
+      "Our leaders have different perspectives on how and where we should be using AI.",
+      "We're introducing AI into existing processes rather than rethinking how work could get done.",
+      "Some people are excited about AI, others are worried about what it means for their jobs.",
+      "Our managers need support in leading AI efforts while continuing to deliver results.",
+      "Our strongest AI users are frustrated and losing confidence in the organization's ability to evolve.",
+      "Teams are using AI without agreed-upon expectations, so no one is sure what's okay, what's risky, or what good looks like."
+    ],
+    // TODO: confirm with Roz. Verbatim, including "where/how". Jon is asking whether she wants "where and how".
+    framework:
+      "We help you identify where/how AI can meaningfully impact the way you do business, align leaders around a shared approach, and engage employees in shaping new ways of working. Together, we build the capabilities and common practices needed to turn AI's potential into business value.",
+    deliverable: "A more nimble, adaptable, knowledge-driven organization.",
+    // DRAFT meta (the page is noindexed, so this is for shares and the browser tab).
+    metaTitle: "Adopt: Reimagine What's Possible with AI | Mosaic Collaborative",
+    metaDescription: "When AI adoption is all over the map. We align leaders around a shared approach and engage employees in shaping new ways of working."
   }
 ];

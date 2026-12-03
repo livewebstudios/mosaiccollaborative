@@ -13,5 +13,10 @@ export function gen(name: string): ImageMetadata {
   return img;
 }
 
+/** Like gen(), but returns undefined when the file isn't there yet (Adopt, Dec 3). */
+export function genMaybe(name: string): ImageMetadata | undefined {
+  return files[`../assets/img/gen/${name}.jpg`];
+}
+
 export const slugify = (s: string) =>
   s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

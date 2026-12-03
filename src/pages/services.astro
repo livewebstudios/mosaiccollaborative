@@ -1,7 +1,7 @@
 ---
 import { Image, Picture } from "astro:assets";
 import Base from "../layouts/Base.astro";
-import { gen, slugify } from "../lib/gen";
+import { gen, genMaybe, slugify } from "../lib/gen";
 import CtaBand from "../components/CtaBand.astro";
 import RowCard from "../components/RowCard.astro";
 import TwoWays from "../components/TwoWays.astro";
@@ -127,21 +127,28 @@ const schema = [
       <!-- TODO: confirm with Roz. The Activate and Reignite lines below are built from her
            pattern and need her sign-off (see solutionLinePending in src/data/journeys.ts). -->
       <ul class="journey-cards" data-reveal-stagger>
-        {journeys.map((j) => (
+        {journeys.map((j) => {
+          // genMaybe: the Adopt photo may not exist yet (Dec 3). With no file, the media span
+          // still renders (empty) because it carries the 10% accent tint on ::after, so the
+          // card keeps its tint, tile art and rule, and the build still passes.
+          const media = genMaybe(`journey-${j.slug}`);
+          return (
           <li class="piece" data-accent={j.accent} data-reveal>
             <a class="journey-card" href={`/how-we-work/${j.slug}/`}>
               <svg class="journey-rule" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true" focusable="false">
                 <line class="draw" x1="0" y1="2" x2="100" y2="2" pathLength="100" />
               </svg>
               <span class="journey-card-media" aria-hidden="true">
-                <Picture
-                  src={gen(`journey-${j.slug}`)}
-                  formats={["avif", "webp"]}
-                  alt=""
-                  widths={[420, 720]}
-                  sizes="(min-width: 1024px) 24vw, (min-width: 768px) 46vw, 92vw"
-                  loading="lazy"
-                />
+                {media && (
+                  <Picture
+                    src={media}
+                    formats={["avif", "webp"]}
+                    alt=""
+                    widths={[420, 720]}
+                    sizes="(min-width: 1024px) 24vw, (min-width: 768px) 46vw, 92vw"
+                    loading="lazy"
+                  />
+                )}
               </span>
               <span class="journey-card-art" aria-hidden="true">
                 <MosaicField cols={3} rows={3} cell={48} density={0.7} seed={j.number.charCodeAt(1) * 7} palette={[accentHex[j.accent]!]} />
@@ -151,7 +158,8 @@ const schema = [
               <span class="journey-arrow" aria-hidden="true"><Icon name="arrow" size={20} /></span>
             </a>
           </li>
-        ))}
+          );
+        })}
       </ul>
       <p class="band-cta" data-reveal>
         <a class="btn btn-primary" href="/contact/">

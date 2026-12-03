@@ -109,7 +109,7 @@ const schema = [
         <div class="solution-body">
           <p class="solution-text" data-reveal>{journey.framework}</p>
           <p class="deliverable-line" data-reveal>
-            <span class="deliverable-label">Deliverable:</span>
+            <span class="deliverable-label">Deliverable:</span>{" "}
             <span class="deliverable-value">{journey.deliverable}</span>
           </p>
         </div>
@@ -254,7 +254,7 @@ const schema = [
   }
   /* Roz, Nov 4: matches Core Offerings on Services. Label at step-1, upright, no caps; value italic. */
   .deliverable-label {
-    margin-right: 0.6rem; /* the old flex column-gap; Astro drops the space between the spans */
+    margin-right: 0.3rem; /* with the real space after it, about the old flex column-gap */
     white-space: nowrap;
     font-size: var(--step-1);
     font-weight: 600;

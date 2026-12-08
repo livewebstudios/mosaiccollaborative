@@ -8,7 +8,7 @@ export type Journey = {
   // Not displayed anywhere (Roz, Nov 3: numbers imply ranking). Used for tile seeds only.
   number: string;
   name: string;
-  /** Round 3 (Roz): Clarify blue, Build burgundy, Activate mustard, Reignite green. Dec 3: Adopt plum (pending Roz). */
+  /** Round 3 (Roz): Clarify blue, Build burgundy, Activate mustard, Reignite green. Dec 7: Roz approved Adopt plum. */
   accent: "navy" | "burgundy" | "gold" | "moss" | "plum";
   promise: string;          // one-line tagline used on Home, Services and the journey hero
   ceoQuestion: string;      // from the orientation table
@@ -142,19 +142,15 @@ export const journeys: Journey[] = [
     slug: "adopt",
     number: "05",
     name: "Adopt",
-    // TODO: confirm with Roz. Dec 3: Jon's pick, pending Roz. One token: --color-plum in global.css, plus accentHex on Services.
+    // Roz approved plum, Dec 7. One token: --color-plum in global.css, plus accentHex on Services.
     accent: "plum",
     promise: "Reimagine what's possible with AI.",
     ceoQuestion: "How does AI impact how we do what we do?",
     // Not displayed anywhere. Kept so the shape matches the other journeys. Words from Roz's approach paragraph.
     solutions: "Turn AI's potential into business value.",
-    // TODO: confirm with Roz. Her card copy has the CEO question only; the other four also carry
-    // "The solution is to..." If she sends that sentence, append it here and drop solutionLinePending.
-    solutionLine: "The CEO is asking, \"How does AI impact how we do what we do?\"",
-    solutionLinePending: true,
-    quote: "We see the potential of AI, and we need to reshape our strategies, roles, and ways of working to realize it.",
-    // TODO: confirm with Roz. DRAFT, trimmed from her approach paragraph. Shows on the Contact
-    // panel and in "Where else we might start" on the other journey pages.
+    solutionLine: "The CEO is asking, \"How does AI impact how we do what we do?\" The solution is to align leaders, equip employees, and evolve how work gets done.",
+    quote: "We need to reshape our strategies, roles, and ways of working to unlock the potential of AI.",
+    // Approved by Roz, Dec 7. Shows on the Contact panel and in "Where else we might start".
     homeBlurb: "Identify where AI can meaningfully impact the way you do business. Align leaders around a shared approach. Engage employees in shaping new ways of working.",
     symptoms: [
       "Our AI adoption is all over the map.",
@@ -166,9 +162,9 @@ export const journeys: Journey[] = [
       "Our strongest AI users are frustrated and losing confidence in the organization's ability to evolve.",
       "Teams are using AI without agreed-upon expectations, so no one is sure what's okay, what's risky, or what good looks like."
     ],
-    // TODO: confirm with Roz. Verbatim, including "where/how". Jon is asking whether she wants "where and how".
+    // Roz, Dec 7: "where and how", and "Together, we build" held on one line with non-breaking spaces.
     framework:
-      "We help you identify where/how AI can meaningfully impact the way you do business, align leaders around a shared approach, and engage employees in shaping new ways of working. Together, we build the capabilities and common practices needed to turn AI's potential into business value.",
+      "We help you identify where and how AI can meaningfully impact the way you do business, align leaders around a shared approach, and engage employees in shaping new ways of working. Together,\u00a0we\u00a0build the capabilities and common practices needed to turn AI's potential into business value.",
     deliverable: "A more nimble, adaptable, knowledge-driven organization.",
     // DRAFT meta (the page is noindexed, so this is for shares and the browser tab).
     metaTitle: "Adopt: Reimagine What's Possible with AI | Mosaic Collaborative",

@@ -18,7 +18,7 @@
      large text on light grounds. Neither is ever used for body copy. */
   --color-moss: #4e7254;
   --color-gold-deep: #a86f12;
-  /* Dec 3: Adopt journey color (Jon's pick, pending Roz's OK). Third exception to the
+  /* Dec 3: Adopt journey color (Roz approved, Dec 7). Third exception to the
      no-new-colors rule, same as moss. Swap this one hex if Roz picks another color. */
   --color-plum: #6b3e75;
 
@@ -156,7 +156,7 @@
   --accent-on: #fff;
 }
 /* Journeys are navy, burgundy, gold and moss (round 3), plus plum for Adopt (Dec 3,
-   pending Roz). Slate stays for tile art and for the founder photo ring, which is not a
+   Roz approved Dec 7). Slate stays for tile art and for the founder photo ring, which is not a
    journey accent. */
 [data-accent="slate"] {
   --accent: var(--color-slate);

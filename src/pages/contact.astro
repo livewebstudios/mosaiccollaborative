@@ -119,9 +119,10 @@ const schema = [
           )}
         </section>
 
-        <!-- The journey picked in the form, summed up beside it. Five panels share one grid
-             cell so the box keeps the tallest panel's height and nothing shifts. JS off:
-             the "Not sure yet" panel shows. -->
+        <!-- The journey picked in the form, summed up beside it. Six panels (five journeys plus
+             Not sure yet) share one grid cell so the box keeps the tallest panel's height and
+             nothing shifts. Nothing is selected on load (Roz, Dec 7); the page stays navy and
+             the Not sure yet? panel shows until a choice is made. JS off: the same view. -->
         <div class="journey-panels" aria-live="polite" data-reveal data-seat="still" data-journey-panels>
           {journeys.map((j) => (
             <div class="journey-panel" data-accent={j.accent} data-panel={j.slug}>
@@ -132,7 +133,7 @@ const schema = [
             </div>
           ))}
           <div class="journey-panel is-current" data-accent="navy" data-panel="unsure">
-            <p class="panel-label">Not sure yet</p>
+            <p class="panel-label">Not sure yet?</p>
             <p class="panel-promise">That's normal. We sort it out in the first conversation.</p>
           </div>
         </div>
@@ -216,8 +217,8 @@ const schema = [
                 </label>
               ))}
               <label class="choice" data-accent="navy">
-                <input type="radio" name="journey" value="unsure" checked />
-                <span class="choice-text">Not sure yet</span>
+                <input type="radio" name="journey" value="unsure" />
+                <span class="choice-text">Not sure yet?</span>
               </label>
             </fieldset>
 
@@ -465,24 +466,31 @@ const schema = [
 
   // Journey-reactive color (contact handoff, Nov 1). The picked journey's accent goes on
   // the page and on the form card (RowCard sets its own data-accent, so it needs its
-  // own), and the matching panel shows beside the form. "Not sure yet" is navy. Without
-  // JavaScript everything stays navy with the "Not sure yet" panel.
-  function initJourneyAccent() {
+  // own), and the matching panel shows beside the form. "Not sure yet" is navy. Nothing is
+  // selected on load (Roz, Dec 7); the page stays navy and the Not sure yet? panel shows
+  // until a choice is made. Without JavaScript the page looks the same.
+  function applyJourneyAccent() {
     const page = document.querySelector<HTMLElement>("[data-contact-page]");
     if (!page) return;
     const card = page.querySelector<HTMLElement>(".contact-card");
     const panels = page.querySelectorAll<HTMLElement>("[data-panel]");
     const radios = page.querySelectorAll<HTMLInputElement>('input[name="journey"]');
-    const apply = () => {
-      const picked = Array.from(radios).find((r) => r.checked);
-      const accent = picked?.closest<HTMLElement>(".choice")?.dataset.accent || "navy";
-      page.dataset.accent = accent;
-      if (card) card.dataset.accent = accent;
-      panels.forEach((p) => p.classList.toggle("is-current", p.dataset.panel === (picked?.value || "unsure")));
-    };
+    const picked = Array.from(radios).find((r) => r.checked);
+    const accent = picked?.closest<HTMLElement>(".choice")?.dataset.accent || "navy";
+    page.dataset.accent = accent;
+    if (card) card.dataset.accent = accent;
+    panels.forEach((p) => p.classList.toggle("is-current", p.dataset.panel === (picked?.value || "unsure")));
+  }
+  function initJourneyAccent() {
+    const radios = document.querySelectorAll<HTMLInputElement>('[data-contact-page] input[name="journey"]');
+    if (!radios.length) return;
     // The browser can restore a checked radio on back navigation, so sync on load too.
-    apply();
-    radios.forEach((r) => r.addEventListener("change", apply));
+    applyJourneyAccent();
+    radios.forEach((r) => r.addEventListener("change", applyJourneyAccent));
   }
   document.addEventListener("astro:page-load", initJourneyAccent);
+  // Restoring a radio doesn't fire "change", and on a full Back it can land after
+  // astro:page-load, so sync again on pageshow (Dec 8: Back after picking Adopt showed
+  // the radio checked but the page stayed navy). A no-op on every other page.
+  window.addEventListener("pageshow", applyJourneyAccent);
 </script>

@@ -4,12 +4,12 @@
 // (they give away the methodology). Each journey page is now Problem, Solution framework, Deliverable.
 
 export type Journey = {
-  slug: "clarify" | "build" | "activate" | "reignite";
+  slug: "clarify" | "build" | "activate" | "reignite" | "adopt";
   // Not displayed anywhere (Roz, Nov 3: numbers imply ranking). Used for tile seeds only.
   number: string;
   name: string;
-  /** Round 3 (Roz): Clarify blue, Build burgundy, Activate mustard, Reignite green. */
-  accent: "navy" | "burgundy" | "gold" | "moss";
+  /** Round 3 (Roz): Clarify blue, Build burgundy, Activate mustard, Reignite green. Dec 7: Roz approved Adopt plum. */
+  accent: "navy" | "burgundy" | "gold" | "moss" | "plum";
   promise: string;          // one-line tagline used on Home, Services and the journey hero
   ceoQuestion: string;      // from the orientation table
   solutions: string;        // orientation table: solutions (source of solutionLine)
@@ -79,6 +79,38 @@ export const journeys: Journey[] = [
     deliverable: "A stronger foundation.",
     metaTitle: "Build: Develop Capacity to Execute | Mosaic Collaborative",
     metaDescription: "You have the strategy. Now you need the people, processes and systems to support it. We build an organization designed to scale with intention."
+  },
+  {
+    slug: "adopt",
+    number: "05",
+    name: "Adopt",
+    // Roz approved plum, Dec 7. One token: --color-plum in global.css, plus accentHex on Services.
+    accent: "plum",
+    promise: "Reimagine what's possible with AI.",
+    ceoQuestion: "How does AI impact how we do what we do?",
+    // Not displayed anywhere. Kept so the shape matches the other journeys. Words from Roz's approach paragraph.
+    solutions: "Turn AI's potential into business value.",
+    solutionLine: "The CEO is asking, \"How does AI impact how we do what we do?\" The solution is to align leaders, equip employees, and evolve how work gets done.",
+    quote: "We need to reshape our strategies, roles, and ways of working to unlock the potential of AI.",
+    // Approved by Roz, Dec 7. Shows on the Contact panel and in "Where else we might start".
+    homeBlurb: "Identify where AI can meaningfully impact the way you do business. Align leaders around a shared approach. Engage employees in shaping new ways of working.",
+    symptoms: [
+      "Our AI adoption is all over the map.",
+      "AI is freeing up employee time, but we haven't figured out how to redirect that capacity.",
+      "Our leaders have different perspectives on how and where we should be using AI.",
+      "We're introducing AI into existing processes rather than rethinking how work could get done.",
+      "Some people are excited about AI, others are worried about what it means for their jobs.",
+      "Our managers need support in leading AI efforts while continuing to deliver results.",
+      "Our strongest AI users are frustrated and losing confidence in the organization's ability to evolve.",
+      "Teams are using AI without agreed-upon expectations, so no one is sure what's okay, what's risky, or what good looks like."
+    ],
+    // Roz, Dec 7: "where and how", and "Together, we build" held on one line with non-breaking spaces.
+    framework:
+      "We help you identify where and how AI can meaningfully impact the way you do business, align leaders around a shared approach, and engage employees in shaping new ways of working. Together,\u00a0we\u00a0build the capabilities and common practices needed to turn AI's potential into business value.",
+    deliverable: "A more nimble, adaptable, knowledge-driven organization.",
+    // DRAFT meta (the page is noindexed, so this is for shares and the browser tab).
+    metaTitle: "Adopt: Reimagine What's Possible with AI | Mosaic Collaborative",
+    metaDescription: "When AI adoption is all over the map. We align leaders around a shared approach and engage employees in shaping new ways of working."
   },
   {
     slug: "activate",

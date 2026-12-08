@@ -121,7 +121,8 @@ const schema = [
 
         <!-- The journey picked in the form, summed up beside it. Six panels (five journeys plus
              Not sure yet) share one grid cell so the box keeps the tallest panel's height and
-             nothing shifts. JS off: the "Not sure yet?" panel shows. -->
+             nothing shifts. Nothing is selected on load (Roz, Dec 7); the page stays navy and
+             the Not sure yet? panel shows until a choice is made. JS off: the same view. -->
         <div class="journey-panels" aria-live="polite" data-reveal data-seat="still" data-journey-panels>
           {journeys.map((j) => (
             <div class="journey-panel" data-accent={j.accent} data-panel={j.slug}>
@@ -216,7 +217,7 @@ const schema = [
                 </label>
               ))}
               <label class="choice" data-accent="navy">
-                <input type="radio" name="journey" value="unsure" checked />
+                <input type="radio" name="journey" value="unsure" />
                 <span class="choice-text">Not sure yet?</span>
               </label>
             </fieldset>
@@ -465,8 +466,9 @@ const schema = [
 
   // Journey-reactive color (contact handoff, Nov 1). The picked journey's accent goes on
   // the page and on the form card (RowCard sets its own data-accent, so it needs its
-  // own), and the matching panel shows beside the form. "Not sure yet" is navy. Without
-  // JavaScript everything stays navy with the "Not sure yet" panel.
+  // own), and the matching panel shows beside the form. "Not sure yet" is navy. Nothing is
+  // selected on load (Roz, Dec 7); the page stays navy and the Not sure yet? panel shows
+  // until a choice is made. Without JavaScript the page looks the same.
   function initJourneyAccent() {
     const page = document.querySelector<HTMLElement>("[data-contact-page]");
     if (!page) return;

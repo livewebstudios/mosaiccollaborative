@@ -299,4 +299,9 @@ const schema = [
   }
   .accordion-promise { font-weight: 500; color: var(--accent-text); }
   .accordion-quote { font-size: var(--step-1); }
+  /* Dec 12 /layout pass: the "Explore" links are 24px tall. Same fix as the breadcrumb: an
+     invisible hit area brings the tap target to 44px without moving the type. The 0.75rem
+     gap above and the panel's bottom padding leave room for it. */
+  .accordion-content .link-arrow { position: relative; }
+  .accordion-content .link-arrow::after { content: ""; position: absolute; inset: -0.625rem 0; }
 </style>

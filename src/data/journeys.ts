@@ -86,7 +86,8 @@ export const journeys: Journey[] = [
     name: "Adopt",
     // Roz approved plum, Dec 7. One token: --color-plum in global.css, plus accentHex on Services.
     accent: "plum",
-    promise: "Reimagine what's possible with AI.",
+    // Roz, Dec 8.
+    promise: "Turn AI potential into organizational strength.",
     ceoQuestion: "How does AI impact how we do what we do?",
     // Not displayed anywhere. Kept so the shape matches the other journeys. Words from Roz's approach paragraph.
     solutions: "Turn AI's potential into business value.",
@@ -109,7 +110,7 @@ export const journeys: Journey[] = [
       "We help you identify where and how AI can meaningfully impact the way you do business, align leaders around a shared approach, and engage employees in shaping new ways of working. Together,\u00a0we\u00a0build the capabilities and common practices needed to turn AI's potential into business value.",
     deliverable: "A more nimble, adaptable, knowledge-driven organization.",
     // DRAFT meta (the page is noindexed, so this is for shares and the browser tab).
-    metaTitle: "Adopt: Reimagine What's Possible with AI | Mosaic Collaborative",
+    metaTitle: "Adopt: Turn AI Potential into Organizational Strength | Mosaic Collaborative",
     metaDescription: "When AI adoption is all over the map. We align leaders around a shared approach and engage employees in shaping new ways of working."
   },
   {

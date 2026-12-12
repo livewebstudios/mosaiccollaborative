@@ -14,3 +14,12 @@ src/content/insights/_template.md
 
 # Windows folder metadata
 desktop.ini
+
+# Local working files
+*_handoff.md
+*-handoff.md
+OPEN_QUESTIONS.md
+SESSION_SUMMARY.md
+qa-screens/
+_incoming/
+.claude/
